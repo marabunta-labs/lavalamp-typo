@@ -1,0 +1,12 @@
+# Lavatype
+
+> Generador de texto con lámparas de lava: escribe un mensaje y la cera se funde para formar cada letra. Elige forma, tipografía y colores y descarga el GIF.
+
+## Pages
+- [Lavatype – Escribe mensajes con lámparas de lava (GIF)](https://lavalamp-typo.vercel.app/): Generador de texto con lámparas de lava: escribe un mensaje y la cera se funde para formar cada letra. Elige forma, tipografía y colores y descarga el GIF.
+
+## About
+- [Marabunta Labs](https://marabunta-labs.vercel.app/): the lab that builds Lavatype and other free tools.
+
+## Optional
+- [Política de privacidad y cookies](https://lavalamp-typo.vercel.app/privacidad): Cómo trata Lavatype tus datos: el mensaje y los GIF no salen de tu navegador y Google Analytics solo funciona si aceptas. Con versión en inglés.
