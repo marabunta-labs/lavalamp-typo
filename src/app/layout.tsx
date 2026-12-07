@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Press_Start_2P } from "next/font/google";
+import ConsentBanner from "@/components/ConsentBanner";
+import { DESCRIPTION, HUB_URL, SITE_NAME, SITE_URL, TITLE } from "@/lib/site";
 import { coiny, fredoka } from "./fonts";
 import "./globals.css";
 
@@ -9,10 +11,23 @@ const pressStart = Press_Start_2P({
   variable: "--font-pixel",
 });
 
-// The title is set by the page, in the visitor's language (see page.tsx).
+// The page is prerendered in Spanish, so the metadata is Spanish; once it has loaded, the
+// page changes the title of the tab to the visitor's language (see LavatypeApp.tsx).
 export const metadata: Metadata = {
-  description:
-    "Escribe un mensaje y la cera de una lámpara de lava se funde para formar cada letra. Una lámpara por letra o una sola con letras sucesivas, colores a tu gusto y exportación a GIF.",
+  metadataBase: new URL(SITE_URL),
+  title: { default: TITLE, template: `%s | ${SITE_NAME}` },
+  description: DESCRIPTION,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    url: "/",
+    title: TITLE,
+    description: DESCRIPTION,
+    locale: "es_ES",
+  },
+  twitter: { card: "summary_large_image" },
+  authors: [{ name: "Marabunta Labs", url: HUB_URL }],
 };
 
 export default function RootLayout({
@@ -22,7 +37,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es" className={`${pressStart.variable} ${coiny.variable} ${fredoka.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        {children}
+        <ConsentBanner />
+      </body>
     </html>
   );
 }

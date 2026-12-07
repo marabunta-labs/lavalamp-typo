@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import Link from "next/link";
 import {
   buildScene,
   sceneSize,
@@ -16,6 +17,7 @@ import {
   type Scene,
 } from "@/lib/lamp";
 import { exportGif } from "@/lib/gif-export";
+import CookieSettingsButton from "@/components/CookieSettingsButton";
 import {
   LANGS,
   LANG_NAMES,
@@ -29,6 +31,7 @@ import {
   type PresetKey,
 } from "@/lib/i18n";
 import { coiny, fredoka } from "@/app/fonts";
+import { HUB_URL } from "@/lib/site";
 
 // Each face is inflated as much as it needs to come out a balloon letter with its holes open:
 // a fat, round one hardly at all.
@@ -64,7 +67,11 @@ const btn = (on: boolean, pad = "px-3 py-2") =>
 /** The page is prerendered in Spanish; in the browser it takes the visitor's language. */
 const serverLang = (): Lang => "es";
 
-export default function LavatypeApp() {
+/**
+ * The interactive page. `children` is the server-rendered text that sits between the app
+ * and the footer, so crawlers get it in the HTML without the app changing.
+ */
+export default function LavatypeApp({ children }: { children?: React.ReactNode }) {
   const lang = useSyncExternalStore(onLangChange, currentLang, serverLang);
   const t = STRINGS[lang];
 
@@ -85,9 +92,10 @@ export default function LavatypeApp() {
   const font = FONTS[fontIndex].font;
   const cfg = { text: message.trim() || " ", mode, shape, font, colors, letterSeconds: seconds };
 
-  // The document's language follows the page's; so does its title, rendered below.
+  // The document's language follows the page's; so does the title of the tab.
   useEffect(() => {
     document.documentElement.lang = lang;
+    document.title = STRINGS[lang].title;
   }, [lang]);
 
   // Rebuild the scene when anything that shapes it changes, and keep the clock running.
@@ -150,10 +158,22 @@ export default function LavatypeApp() {
 
   return (
     <div className="flex min-h-screen flex-col" style={{ ["--accent" as string]: colors.wax }}>
-      <title>{t.title}</title>
       <header className="mx-auto grid w-full max-w-6xl grid-cols-[1fr_auto_1fr] items-center gap-2 px-6 pt-8">
         <span aria-hidden="true" />
-        <h1 className="text-center text-xl tracking-widest sm:text-2xl">LAVATYPE</h1>
+        <div className="text-center">
+          <h1 className="text-xl tracking-widest sm:text-2xl">
+            LAVATYPE
+            <span className="mx-auto mt-2 block max-w-[15rem] text-[9px] font-normal leading-4 tracking-widest text-white/60 sm:max-w-none">
+              {t.tagline.toUpperCase()}
+            </span>
+          </h1>
+          <a
+            href="#about"
+            className="mt-2 inline-block text-[9px] tracking-widest text-white/50 underline decoration-dotted underline-offset-4 transition-colors hover:text-white/80"
+          >
+            {t.howItWorks}
+          </a>
+        </div>
         <div role="group" aria-label={t.language} className="flex justify-end gap-1">
           {LANGS.map((l) => (
             <button
@@ -283,7 +303,23 @@ export default function LavatypeApp() {
         </section>
       </main>
 
-      <footer className="px-6 pb-6 text-center text-[8px] text-white/40">Marabunta Labs 2026</footer>
+      {children}
+
+      <footer className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 px-6 pb-6 text-center text-[8px] text-white/40">
+        <span>
+          {t.madeBy}{" "}
+          <a href={HUB_URL} className="underline underline-offset-4 transition-colors hover:text-white/80">
+            Marabunta Labs
+          </a>{" "}
+          2026
+        </span>
+        <Link href="/privacidad" className="underline underline-offset-4 transition-colors hover:text-white/80">
+          {t.privacy}
+        </Link>
+        <CookieSettingsButton className="cursor-pointer underline underline-offset-4 transition-colors hover:text-white/80">
+          {t.cookies}
+        </CookieSettingsButton>
+      </footer>
     </div>
   );
 }

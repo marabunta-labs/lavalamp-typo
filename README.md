@@ -30,15 +30,30 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
+### Analytics (optional)
+
+Set `NEXT_PUBLIC_GA_ID=G-XXXXXXXXXX` at build time (for example as a Vercel environment variable) to enable Google Analytics 4. It only loads after the visitor accepts the cookie banner; without the variable no banner is shown and nothing is loaded. The privacy policy (Spanish, with an English version below) lives at `/privacidad`.
+
 ## Project structure
 
 ```
 src/
   app/
-    page.tsx        Controls, canvas, language
-    layout.tsx      Fonts, metadata
+    page.tsx        Server page: JSON-LD, the app and the text under it
+    layout.tsx      Fonts, metadata, cookie banner
     fonts.ts        Typefaces for the letters
+    privacidad/     Privacy and cookie policy (Spanish, English below)
+    robots.ts       robots.txt
+    sitemap.ts      sitemap.xml
+    opengraph-image.png  Social card (also twitter-image.png), with .alt.txt files
+  components/
+    LavatypeApp.tsx Controls, canvas, language
+    AboutSection.tsx  Server-rendered text: what it is, how it works, FAQ
+    ConsentBanner.tsx  Cookie banner in the page's language
+    CookieConsent.tsx  Banner and consent-gated Google Analytics 4
+    CookieSettingsButton.tsx  Reopens the banner (footer, privacy page)
   lib/
+    site.ts         Production URL, title and description shared by the SEO files
     lava-sim.ts     The wax: particles, heat, blobs and merging; drawing it as a field
     lamp.ts         Lamp shapes, letters, shading, the scene
     gif.ts          GIF89a + LZW encoder

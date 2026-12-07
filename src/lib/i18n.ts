@@ -27,6 +27,10 @@ export interface GifInfo {
 export interface Strings {
   /** The title of the browser tab. */
   title: string;
+  /** What the page is, under the name in the header. */
+  tagline: string;
+  /** The link under the header that scrolls to the text below the app. */
+  howItWorks: string;
   language: string;
   message: string;
   placeholder: string;
@@ -51,11 +55,17 @@ export interface Strings {
   fileName: string;
   /** What the canvas shows, for screen readers. */
   canvas: (text: string) => string;
+  /** The footer: "Made by Marabunta Labs", the privacy page and the cookie settings. */
+  madeBy: string;
+  privacy: string;
+  cookies: string;
 }
 
 export const STRINGS: Record<Lang, Strings> = {
   es: {
-    title: "Lavatype – Mensajes escritos con lámparas de lava",
+    title: "Lavatype – Escribe mensajes con lámparas de lava (GIF)",
+    tagline: "Mensajes escritos con lámparas de lava",
+    howItWorks: "CÓMO FUNCIONA ↓",
     language: "Idioma",
     message: "MENSAJE",
     placeholder: "ESCRIBE AQUÍ",
@@ -88,9 +98,14 @@ export const STRINGS: Record<Lang, Strings> = {
       })} MB`,
     fileName: "mensaje",
     canvas: (text) => (text ? `Lámparas de lava escribiendo «${text}»` : "Lámparas de lava"),
+    madeBy: "Hecho por",
+    privacy: "Privacidad",
+    cookies: "Gestionar cookies",
   },
   en: {
-    title: "Lavatype – Messages written in lava lamps",
+    title: "Lavatype – Lava lamp text generator with GIF export",
+    tagline: "Messages written in lava lamps",
+    howItWorks: "HOW IT WORKS ↓",
     language: "Language",
     message: "MESSAGE",
     placeholder: "TYPE HERE",
@@ -120,6 +135,9 @@ export const STRINGS: Record<Lang, Strings> = {
       `${r.width}×${r.height} · ${r.frames} frames · ${r.seconds.toFixed(0)} s · ${r.mb.toFixed(1)} MB`,
     fileName: "message",
     canvas: (text) => (text ? `Lava lamps writing “${text}”` : "Lava lamps"),
+    madeBy: "Made by",
+    privacy: "Privacy",
+    cookies: "Manage cookies",
   },
 };
 
