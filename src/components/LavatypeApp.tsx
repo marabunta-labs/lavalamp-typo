@@ -95,7 +95,15 @@ export default function LavatypeApp({ children }: { children?: React.ReactNode }
   // The document's language follows the page's; so does the title of the tab.
   useEffect(() => {
     document.documentElement.lang = lang;
-    document.title = STRINGS[lang].title;
+    // Next re-applies the Spanish metadata title after hydration, so keep ours in place.
+    const title = STRINGS[lang].title;
+    const apply = () => {
+      if (document.title !== title) document.title = title;
+    };
+    apply();
+    const observer = new MutationObserver(apply);
+    observer.observe(document.head, { subtree: true, childList: true, characterData: true });
+    return () => observer.disconnect();
   }, [lang]);
 
   // Rebuild the scene when anything that shapes it changes, and keep the clock running.
