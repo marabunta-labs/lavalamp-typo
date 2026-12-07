@@ -28,6 +28,7 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image" },
   authors: [{ name: "Marabunta Labs", url: HUB_URL }],
+  verification: { google: "9E9qC957fjoZRJkZ-oF2MVGW07hf21zbklJXKRMtToY" },
 };
 
 export default function RootLayout({

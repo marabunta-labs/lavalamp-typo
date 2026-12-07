@@ -168,7 +168,7 @@ export default function LavatypeApp({ children }: { children?: React.ReactNode }
             </span>
           </h1>
           <a
-            href="#about"
+            href={lang === "en" ? "#en" : "#about"}
             className="mt-2 inline-block text-[9px] tracking-widest text-white/50 underline decoration-dotted underline-offset-4 transition-colors hover:text-white/80"
           >
             {t.howItWorks}
