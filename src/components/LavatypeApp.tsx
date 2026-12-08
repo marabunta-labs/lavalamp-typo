@@ -327,6 +327,19 @@ export default function LavatypeApp({ children }: { children?: React.ReactNode }
         <CookieSettingsButton className="cursor-pointer underline underline-offset-4 transition-colors hover:text-white/80">
           {t.cookies}
         </CookieSettingsButton>
+        <a
+          href="https://ko-fi.com/marabunta"
+          target="_blank"
+          rel="noopener noreferrer"
+          title={t.kofiLabel}
+          aria-label={t.kofiLabel}
+          onClick={() => {
+            if (typeof window.gtag === "function") window.gtag("event", "kofi_click", { project: "lavalamp-typo", link_url: "https://ko-fi.com/marabunta" });
+          }}
+          className="underline underline-offset-4 transition-colors hover:text-white/80"
+        >
+          {t.kofi}
+        </a>
       </footer>
     </div>
   );

@@ -59,6 +59,9 @@ export interface Strings {
   madeBy: string;
   privacy: string;
   cookies: string;
+  /** The Ko-fi tip link in the footer: visible text and accessible label. */
+  kofi: string;
+  kofiLabel: string;
 }
 
 export const STRINGS: Record<Lang, Strings> = {
@@ -101,6 +104,8 @@ export const STRINGS: Record<Lang, Strings> = {
     madeBy: "Hecho por",
     privacy: "Privacidad",
     cookies: "Gestionar cookies",
+    kofi: "☕ Invítame a un café",
+    kofiLabel: "Apoya este proyecto con una propina en Ko-fi",
   },
   en: {
     title: "Lavatype – Lava lamp text generator with GIF export",
@@ -138,6 +143,8 @@ export const STRINGS: Record<Lang, Strings> = {
     madeBy: "Made by",
     privacy: "Privacy",
     cookies: "Manage cookies",
+    kofi: "☕ Buy me a coffee",
+    kofiLabel: "Support this project with a tip on Ko-fi",
   },
 };
 
