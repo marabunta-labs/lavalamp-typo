@@ -62,7 +62,7 @@ export default function PrivacyPage() {
           <h1 className="text-[16px] leading-7 tracking-widest uppercase" style={{ ...accent, ...pixel }}>
             Política de privacidad y cookies — Lavatype
           </h1>
-          <p className="mt-3 text-white/60">Última actualización: 30 de noviembre de 2026</p>
+          <p className="mt-3 text-white/60">Última actualización: 29 de diciembre de 2026</p>
           <p className="mt-2">
             <a href="#en" lang="en" className={link} style={accent}>
               English version below ↓
@@ -93,6 +93,7 @@ export default function PrivacyPage() {
             Instala las cookies <code>_ga</code> y <code>_ga_&lt;ID&gt;</code> (hasta 2 años). No
             usamos estos datos para publicidad ni para elaborar perfiles personales.
           </p>
+          <p><strong>Uso y errores (solo con tu consentimiento).</strong> Con el mismo «Aceptar» usamos PostHog (región de la UE) para saber qué partes de la web se usan y detectar errores: páginas visitadas, acciones concretas, dispositivo y navegador, ubicación aproximada e informes de errores. No grabamos sesiones ni capturamos lo que escribes, y no guardamos tu dirección IP. Guarda un identificador en una cookie y en el almacenamiento local de tu navegador.</p>
           <p className="mt-3">
             <strong>Almacenamiento en tu navegador.</strong> Guardamos en el almacenamiento local
             de tu navegador el idioma que eliges (ES o EN) y, si aparece el aviso de cookies, tu
@@ -102,7 +103,7 @@ export default function PrivacyPage() {
           <h2 className={h2} style={{ ...accent, ...pixel }}>3. Base legal</h2>
           <p className="mt-3">
             Tu consentimiento (art. 6.1.a RGPD y art. 22.2 LSSI) para la analítica con Google
-            Analytics. Puedes retirarlo en cualquier momento con el botón «Gestionar cookies» o
+            Analytics y PostHog. Puedes retirarlo en cualquier momento con el botón «Gestionar cookies» o
             borrando las cookies del navegador. Rechazar no limita el uso de la web. Servir la web
             se basa en nuestro interés legítimo en prestar el servicio de forma segura (art. 6.1.f
             RGPD), y recordar tu idioma es necesario para el servicio que has pedido, por lo que
@@ -115,14 +116,14 @@ export default function PrivacyPage() {
           <h2 className={h2} style={{ ...accent, ...pixel }}>4. Destinatarios y transferencias</h2>
           <p className="mt-3">
             Google Ireland Limited presta el servicio de Google Analytics y puede transferir datos
-            a Google LLC (EE. UU.) bajo el Marco de Privacidad de Datos UE-EE. UU. Vercel Inc. aloja
+            a Google LLC (EE. UU.) bajo el Marco de Privacidad de Datos UE-EE. UU. PostHog Inc. presta el servicio de PostHog y aloja esos datos en la UE. Vercel Inc. aloja
             la web y actúa como nuestro encargado del tratamiento; puede tratar datos en Estados
             Unidos.
           </p>
 
           <h2 className={h2} style={{ ...accent, ...pixel }}>5. Conservación</h2>
           <p className="mt-3">
-            Los datos de Google Analytics se conservan hasta 14 meses. No conservamos tus mensajes
+            Los datos de Google Analytics se conservan hasta 14 meses. Los de PostHog, hasta 1 año. No conservamos tus mensajes
             ni los GIF. Lo que se guarda en tu navegador (idioma y elección sobre las cookies)
             permanece hasta que lo borres. Los registros de alojamiento los conserva Vercel según
             sus propias políticas.
@@ -151,7 +152,7 @@ export default function PrivacyPage() {
           <h2 className="mt-8 text-[14px] leading-7 tracking-widest uppercase" style={{ ...accent, ...pixel }}>
             Privacy and cookie policy — Lavatype
           </h2>
-          <p className="mt-3 text-white/60">Last updated: 30 November 2026</p>
+          <p className="mt-3 text-white/60">Last updated: 29 December 2026</p>
 
           <h3 className={h3} style={{ ...accent, ...pixel }}>1. Controller</h3>
           <p className="mt-3">Lavatype is a Marabunta Labs project. Contact: {mail}.</p>
@@ -175,6 +176,7 @@ export default function PrivacyPage() {
             <code>_ga_&lt;ID&gt;</code> cookies (up to 2 years). We do not use this data for
             advertising or to build personal profiles.
           </p>
+          <p><strong>Usage and errors (only with your consent).</strong> With the same “Accept”, we use PostHog (EU region) to learn which parts of the site are used and to detect errors: pages visited, specific actions, device and browser, approximate location and error reports. We do not record sessions or capture what you type, and we do not store your IP address. It keeps an identifier in a cookie and in your browser’s local storage.</p>
           <p className="mt-3">
             <strong>Storage in your browser.</strong> We keep in your browser’s local storage the
             language you choose (ES or EN) and, if the cookie notice appears, your choice about
@@ -183,7 +185,7 @@ export default function PrivacyPage() {
 
           <h3 className={h3} style={{ ...accent, ...pixel }}>3. Legal basis</h3>
           <p className="mt-3">
-            Your consent (GDPR art. 6.1(a) and Spanish LSSI art. 22.2) for Google Analytics. You can
+            Your consent (GDPR art. 6.1(a) and Spanish LSSI art. 22.2) for Google Analytics and PostHog. You can
             withdraw it at any time with the “Manage cookies” button or by clearing your browser
             cookies. Rejecting does not limit your use of the site. Serving the site relies on our
             legitimate interest in providing the service securely (GDPR art. 6.1(f)), and
@@ -197,13 +199,13 @@ export default function PrivacyPage() {
           <h3 className={h3} style={{ ...accent, ...pixel }}>4. Recipients and transfers</h3>
           <p className="mt-3">
             Google Ireland Limited provides Google Analytics and may transfer data to Google LLC
-            (USA) under the EU-US Data Privacy Framework. Vercel Inc. hosts the site and acts as our
+            (USA) under the EU-US Data Privacy Framework. PostHog Inc. provides PostHog and hosts that data in the EU. Vercel Inc. hosts the site and acts as our
             processor; it may process data in the United States.
           </p>
 
           <h3 className={h3} style={{ ...accent, ...pixel }}>5. Retention</h3>
           <p className="mt-3">
-            Google Analytics data is kept for up to 14 months. We do not keep your messages or
+            Google Analytics data is kept for up to 14 months. PostHog data is kept for up to 1 year. We do not keep your messages or
             GIFs. What is stored in your browser (language and cookie choice) stays until you clear
             it. Hosting logs are kept by Vercel under its own policies.
           </p>

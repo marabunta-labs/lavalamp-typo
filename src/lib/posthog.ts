@@ -1,0 +1,44 @@
+// PostHog (analítica de producto y errores). Solo arranca tras aceptar el banner de cookies
+// (ver CookieConsent) y si NEXT_PUBLIC_POSTHOG_KEY está definida. Sin consentimiento no se carga nada.
+import type { PostHog } from "posthog-js";
+
+const KEY = process.env.NEXT_PUBLIC_POSTHOG_KEY;
+const HOST = process.env.NEXT_PUBLIC_POSTHOG_HOST || "https://eu.i.posthog.com";
+
+let ph: PostHog | null = null;
+let starting: Promise<void> | null = null;
+
+export function startPostHog() {
+  if (!KEY) return;
+  if (ph) {
+    ph.opt_in_capturing();
+    return;
+  }
+  starting ??= import("posthog-js").then(({ default: posthog }) => {
+    posthog.init(KEY, {
+      api_host: HOST,
+      capture_pageview: "history_change",
+      capture_exceptions: true,
+      autocapture: false,
+      disable_session_recording: true,
+      person_profiles: "identified_only",
+      // URLs are sent without query or fragment: that is where sign-in codes and tokens travel.
+      before_send: (event) => {
+        for (const key of ["$current_url", "$referrer"]) {
+          const value = event?.properties[key];
+          if (event && typeof value === "string") event.properties[key] = value.split(/[?#]/)[0];
+        }
+        return event;
+      },
+    });
+    ph = posthog;
+  });
+}
+
+export function stopPostHog() {
+  ph?.opt_out_capturing();
+}
+
+export function track(event: string, props?: Record<string, unknown>) {
+  ph?.capture(event, props);
+}
