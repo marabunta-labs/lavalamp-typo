@@ -22,6 +22,8 @@ export function startPostHog() {
       autocapture: false,
       disable_session_recording: true,
       person_profiles: "identified_only",
+      // Rejecting also deletes PostHog's cookie and stored data.
+      opt_out_persistence_by_default: true,
       // URLs are sent without query or fragment: that is where sign-in codes and tokens travel.
       before_send: (event) => {
         for (const key of ["$current_url", "$referrer"]) {
@@ -31,6 +33,8 @@ export function startPostHog() {
         return event;
       },
     });
+    // PostHog remembers an earlier rejection; we only get here with consent.
+    if (posthog.has_opted_out_capturing()) posthog.opt_in_capturing();
     ph = posthog;
   });
 }
